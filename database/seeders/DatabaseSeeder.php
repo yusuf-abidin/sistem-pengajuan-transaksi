@@ -21,6 +21,7 @@ class DatabaseSeeder extends Seeder
             RoleSeeder::class,
             CategorySeeder::class,
             BudgetSeeder::class,
+            UserSeeder::class,
         ]);
     }
 }
