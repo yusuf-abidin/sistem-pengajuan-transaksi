@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Submission extends Model
 {
@@ -16,4 +17,9 @@ class Submission extends Model
         'status',
         'current_approver_role_id'
     ];
+
+    public function attachments(): HasMany
+    {
+        return $this->hasMany(SubmissionAttachment::class);
+    }
 }
