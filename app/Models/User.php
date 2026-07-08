@@ -36,8 +36,11 @@ class User extends Authenticatable
         return $this->belongsTo(Role::class);
     }
 
-    public function hasRole(string $slug): bool
+    public function hasRole(string|array $slugs): bool
     {
-        return $this->role?->slug === $slug;
+        if (is_array($slugs)) {
+            return in_array($this->role?->slug, $slugs, true);
+        }
+        return $this->role?->slug === $slugs;
     }
 }
