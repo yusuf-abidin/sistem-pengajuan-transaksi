@@ -11,7 +11,8 @@ class Approval extends Model
         'submission_id',
         'user_id',
         'role_id',
-        'status'
+        'status',
+        'notes',
     ];
 
     public function user(): BelongsTo

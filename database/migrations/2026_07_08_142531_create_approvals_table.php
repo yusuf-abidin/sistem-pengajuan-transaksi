@@ -19,6 +19,7 @@ return new class extends Migration
             $table->enum('status', [
                 'approved', 'rejected'
             ]);
+            $table->text('notes')->nullable();
             $table->timestamps();
         });
     }
