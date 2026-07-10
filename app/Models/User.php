@@ -8,6 +8,7 @@ use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -42,5 +43,14 @@ class User extends Authenticatable
             return in_array($this->role?->slug, $slugs, true);
         }
         return $this->role?->slug === $slugs;
+    }
+
+    public function submissions(): HasMany
+    {
+        if ($this->role?->slug !== 'staff') {
+            return $this->hasMany(Submission::class)->whereRaw('1 = 0');
+        }
+
+        return $this->hasMany(Submission::class);
     }
 }
