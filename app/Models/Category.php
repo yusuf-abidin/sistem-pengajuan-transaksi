@@ -23,4 +23,9 @@ class Category extends Model
     {
         return $this->hasOne(Budget::class)->where('fiscal_year', now()->year);
     }
+
+    public function submissions(): HasMany
+    {
+        return $this->hasMany(Submission::class);
+    }
 }
