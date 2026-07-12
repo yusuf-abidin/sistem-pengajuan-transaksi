@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('submissions', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
-            $table->foreignId('category_id')->constrained('categories')->nullOnDelete();
+            $table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
             $table->string('submission_number')->unique();
-            $table->date('submission_date');
+            $table->date('submission_date')->nullable();
             $table->decimal('amount', 15, 2);
             $table->text('description')->nullable();
             $table->enum('status', [
