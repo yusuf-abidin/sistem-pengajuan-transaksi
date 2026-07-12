@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Payment;
 use App\Models\Role;
 use App\Models\Submission;
 use App\Services\ApprovalService;
@@ -128,6 +129,12 @@ class ApprovalController extends Controller
             $submission->category->currentBudget->update([
                 'amount' => $submission->category->currentBudget->amount - $submission->amount,
                 'used' => $submission->category->currentBudget->used + $submission->amount,
+            ]);
+
+            Payment::create([
+                'submission_id' => $submission->id,
+                'user_id' => auth()->id(),
+                'payment_date' => now(),
             ]);
         });
 
