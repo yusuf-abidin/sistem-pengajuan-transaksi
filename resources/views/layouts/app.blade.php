@@ -17,64 +17,128 @@
     @vite(['resources/sass/app.scss', 'resources/js/app.js'])
 </head>
 <body>
-    <div id="app">
-        <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
-            <div class="container">
-                <a class="navbar-brand" href="{{ url('/') }}">
-                    {{ config('app.name', 'Laravel') }}
+    <div id="app" class="d-flex" style="min-height: 100vh;">
+        <div
+            class="d-flex flex-column shrink-0 p-3 text-bg-dark"
+            style="width: 280px"
+        >
+            <a
+                href="/"
+                class="d-flex align-items-center mb-3 mb-md-0 me-md-auto text-white text-decoration-none"
+            >
+                <svg
+                    class="bi pe-none me-2"
+                    width="40"
+                    height="32"
+                    aria-hidden="true"
+                >
+                    <use xlink:href="#bootstrap"></use>
+                </svg>
+                <span class="fs-4">Sistem Transaksi</span>
+            </a>
+            <hr />
+            <ul class="nav nav-pills flex-column mb-auto">
+                @if(auth()->user()->hasRole('staff'))
+                    <li class="nav-item">
+                        <a href="{{ route('transaction-submission.create') }}" class="nav-link {{ request()->routeIs('transaction-submission.create') ? 'active' : 'text-white' }}">
+                            <i class="bi bi-credit-card-2-front"></i>
+                            Pengajuan Transaksi
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('transaction-submission.history') }}" class="nav-link {{ request()->routeIs(['transaction-submission.history', 'transaction-submission.show']) ? 'active' : 'text-white' }}">
+                            <i class="bi bi-info-circle"></i>
+                            Status Pengajuan
+                        </a>
+                    </li>
+                @elseif(auth()->user()->hasRole('supervisor'))
+                    <li>
+                        <a href="{{ route('approvals.index') }}" class="nav-link {{ request()->routeIs('approvals.*') ? 'active' : 'text-white' }}">
+                            <i class="bi bi-card-checklist"></i>
+                            Daftar Pengajuan
+                        </a>
+                    </li>
+                @elseif(auth()->user()->hasRole(['manager', 'direktur']))
+                    <li>
+                        <a href="{{ route('approvals.index') }}" class="nav-link {{ request()->routeIs('approvals.*') ? 'active' : 'text-white' }}">
+                            <i class="bi bi-card-checklist"></i>
+                            Daftar Pengajuan
+                        </a>
+                    </li>
+                @elseif(auth()->user()->hasRole('finance'))
+                    <li>
+                        <a href="{{ route('transaction-submission.waiting-payment') }}" class="nav-link {{ request()->routeIs('transaction-submission.waiting-payment') ? 'active' : 'text-white' }}">
+                            <i class="bi bi-check-circle"></i>
+                            Menunggu Pembayaran
+                        </a>
+                    </li>
+                    <li>
+                        <a href="{{ route('budgets.index') }}" class="nav-link {{ request()->routeIs('budgets.*') ? 'active' : 'text-white' }}">
+                            <i class="bi bi-cash-coin"></i>
+                            Saldo
+                        </a>
+                    </li>
+                @endif
+            </ul>
+            <hr />
+            <div class="dropdown">
+                <a
+                    href="#"
+                    class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                >
+                    <img
+                        src="https://github.com/mdo.png"
+                        alt=""
+                        width="32"
+                        height="32"
+                        class="rounded-circle me-2"
+                    />
+                    <strong>{{ auth()->user()->name }}</strong>
                 </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="{{ __('Toggle navigation') }}">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-
-                <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Left Side Of Navbar -->
-                    <ul class="navbar-nav me-auto">
-
-                    </ul>
-
-                    <!-- Right Side Of Navbar -->
-                    <ul class="navbar-nav ms-auto">
-                        <!-- Authentication Links -->
-                        @guest
-                            @if (Route::has('login'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('login') }}">{{ __('Login') }}</a>
-                                </li>
-                            @endif
-
-                            @if (Route::has('register'))
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('register') }}">{{ __('Register') }}</a>
-                                </li>
-                            @endif
-                        @else
-                            <li class="nav-item dropdown">
-                                <a id="navbarDropdown" class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-haspopup="true" aria-expanded="false" v-pre>
-                                    {{ Auth::user()->name }}
-                                </a>
-
-                                <div class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdown">
-                                    <a class="dropdown-item" href="{{ route('logout') }}"
-                                       onclick="event.preventDefault();
-                                                     document.getElementById('logout-form').submit();">
-                                        {{ __('Logout') }}
-                                    </a>
-
-                                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
-                                        @csrf
-                                    </form>
-                                </div>
-                            </li>
-                        @endguest
-                    </ul>
-                </div>
+                <ul class="dropdown-menu dropdown-menu-dark text-small shadow">
+                    <li>
+                        <a
+                            class="dropdown-item" href="{{ route('logout') }}"
+                            onclick="event.preventDefault();
+                            document.getElementById('logout-form').submit();"
+                        >
+                            Sign out
+                        </a>
+                    </li>
+                    <form id="logout-form" action="{{ route('logout') }}" method="POST" class="d-none">
+                        @csrf
+                    </form>
+                </ul>
             </div>
-        </nav>
+        </div>
 
-        <main class="py-4">
+        <main class="flex-grow-1 p-4 bg-light overflow-y-auto" style="height: 100vh;">
             @yield('content')
         </main>
-    </div>
+
+        <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 11">
+            <div id="liveToast" class="toast align-items-center text-white {{ session('error') ? 'bg-danger' : 'bg-success' }} border-0" role="alert" aria-live="assertive" aria-atomic="true">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        {{ session('success') ?? session('error') }}
+                    </div>
+                    <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            @if(session('success') || session('error'))
+            const toastElement = document.getElementById('liveToast');
+            const toast = new window.bootstrap.Toast(toastElement);
+            toast.show();
+            @endif
+        });
+    </script>
+
+    @stack('scripts')
 </body>
 </html>
