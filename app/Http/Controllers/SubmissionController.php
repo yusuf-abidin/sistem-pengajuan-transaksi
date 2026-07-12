@@ -127,10 +127,6 @@ class SubmissionController extends Controller
                'current_approver_role_id' => $currentApproverRoleId,
            ]);
 
-           if ($status !== 'draft' && $status !== 'rejected') {
-
-           }
-
             if ($request->hasFile('attachment')) {
                 $files = $request->file('attachment');
                 foreach ($files as $file) {
