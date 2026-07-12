@@ -16,7 +16,7 @@ return new class extends Migration
             $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('category_id')->nullable()->constrained('categories')->nullOnDelete();
             $table->string('submission_number')->unique();
-            $table->date('submission_date')->nullable();
+            $table->timestamp('submission_date')->nullable();
             $table->decimal('amount', 15, 2);
             $table->text('description')->nullable();
             $table->enum('status', [
