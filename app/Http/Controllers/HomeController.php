@@ -19,10 +19,17 @@ class HomeController extends Controller
     /**
      * Show the application dashboard.
      *
-     * @return \Illuminate\Contracts\Support\Renderable
+     * @return \Illuminate\Http\RedirectResponse
      */
     public function index()
     {
-        return view('home');
+        $user = auth()->user();
+        if ($user->hasRole('staff')) {
+            return redirect()->route('transaction-submission.create');
+        } else if ($user->hasRole(['supervisor', 'manager', 'direktur'])) {
+            return redirect()->route('approvals.index');
+        } else if ($user->hasRole('finance')) {
+            return redirect()->route('transaction-submission.waiting-payment');
+        }
     }
 }
