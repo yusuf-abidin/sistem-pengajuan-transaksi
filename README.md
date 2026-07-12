@@ -1,58 +1,95 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Sistem Pengajuan Transaksi
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
-
-## About Laravel
-
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
-
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
-
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
-
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
-
+## Cara Instalasi
+1. Clone repository ini ke komputer anda dengan perintah
+```shell
+git clone https://github.com/yusuf-abidin/sistem-pengajuan-transaksi.git
+```
+2. Pindah ke folder sistem-pengajuan-transaksi dengan perintah:
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+cd sistem-pengajuan-transaksi
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+3. Install Package PHP dengan perintah:
+```bash
+composer install
+```
 
-## Contributing
+4. Install dependensi frontend Perintah:
+```bash
+npm install
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+5. Salin file .env.example:
+#### Di Windows (CMD / PowerShell):
+```bash
+copy .env.example .env
+```
 
-## Code of Conduct
+#### Di Linux / macOS / Git Bash:
+```bassh
+cp .env.example .env
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+6. Buka file .env dan cari bagian Database dan sesuaikan dengan MySQL lokal anda.
 
-## Security Vulnerabilities
+```bash
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nama_database_anda  # Sesuaikan dengan database yang Anda buat di MySQL
+DB_USERNAME=root                # Username MySQL Anda
+DB_PASSWORD=                    # Password MySQL Anda (kosongkan jika tidak ada)
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+7. Generate Security Key:
+```bash
+php artisan key:generate
+```
 
-## License
+8. Jalankan Migration & Seeder:
+```bash
+php artisan migrate --seed
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+9. Jalankan Aplikasi:
+```bash
+composer run dev
+```
+
+10. Buka browser dan kunjungi http://localhost:8000
+
+## Struktur Database
+
+![Database Diagram](database_design.webp)
+
+### Relasi Database:
+1. User - Role (M to 1): Setiap user terikat pada 1 role.
+2. User - Payment (1 to M): Setiap user dapat melakukan banyak transaksi pembayaran.
+3. User - Submission (1 to M): Setiap user (staff) dapat membuat banyak pengajuan.
+4. User - Approval (1 to M): Setiap user dapat melakukan banyak approval pengajuan.
+5. Submission - Submission Attachment (1 to M): Setiap pengajuan dapat melampirkan banyak file pendukung.
+6. Submission - Approval (1 to M): Satu pengajuan membutuhkan beberapa tahapan persetujuan
+7. Submission - Payment (1 to 1): satu pengajuan hanya boleh dibayar satu kali lunas
+8. Submission - Category (M to 1): Setiap pengajuan harus dikelompokkan ke dalam satu kategori spesifik
+9. Submission - Role(M to 1): Submission menyimpan role yang dapat melakukan approval.
+10. Role - Approval (1 to M): Setiap approval menyimpan role yang sudah melakukan approval (historis).
+11. Role - Category (1 to M): Setiap kategori bisa skip ke role tertentu.
+12. Category - Budget (1 to M): Setiap kategori memiliki budget berdasarkan fiscal year.
+
+## Akun Login:
+| Role           | Email                 | Password        |
+|:---------------|:----------------------|:----------------|
+| **Staff**      | `staff@test.com`      | `staff123`      |
+| **Supervisor** | `supervisor@test.com` | `supervisor123` |
+| **Manager**    | `manager@test.com`    | `manager123`    |
+| **Direktur**   | `direktur@test.com`   | `direktur123`   |
+| **Finance**    | `finance@test.com`    | `finance123`    |
+
+## Notes
+Pada dokumen spesifikasi terdapat inkonsistensi antara Flowchart Approval dan bagian Workflow Approval → Rules:
+1. Pada flowchart, pengajuan Non PO dengan nilai > 5 Juta diteruskan langsung ke Manager tanpa approval SPV. Sedangkan pada Rules Workflo, pada kondisi yang sama dijelaskan dengan alur Staff → SPV → Manager.
+2. Pada flowchart, pengajuan Non PO dengan nilai > 10 Juta diteruskan langsung ke Direktur tanpa approval Manager. Sedangkan pada Rules Workflow, pada kondisi yang sama dijelaskan dengan alur Manager → Direktur.
+
+Maka, developer menggunakan flowchart sebagai acuan utama.
+
